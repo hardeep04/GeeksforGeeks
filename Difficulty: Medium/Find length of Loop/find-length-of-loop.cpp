@@ -13,20 +13,27 @@ class Node {
 
 class Solution {
   public:
-    int lengthOfLoop(Node *head) {
-        // code here
-        unordered_map<Node*, int> m;
-        int len=0;
-        Node* temp = head;
-        while(1){
-            if(temp==NULL) return 0;
-            if(m.find(temp)!=m.end()){
-                return len-m[temp];
+    int lengthOfLoop(Node* head) {
+        Node* slow = head, *fast = head;
+
+        while (fast != NULL && fast->next != NULL) {
+            slow = slow->next;
+            fast = fast->next->next;
+            if (slow == fast) {
+                return countLoopLength(slow);
             }
-            m[temp]=len;
-            temp=temp->next;
-            len++;
         }
         return 0;
+    }
+
+    int countLoopLength(Node* meetingPoint) {
+        Node* temp = meetingPoint;
+        int length = 1;
+
+        while (temp->next != meetingPoint) {
+            temp = temp->next;
+            length++;
+        }
+        return length;
     }
 };
