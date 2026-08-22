@@ -7,18 +7,20 @@ class Solution {
             adj[e[0]].push_back({e[1], e[2]});
             adj[e[1]].push_back({e[0], e[2]});
         }
-        vector<int> dist(V, INT_MAX);
+        set<pair<int,int>> s;
+        s.insert({0,src});
+        vector<int> dist(V,INT_MAX);
         dist[src]=0;
-        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
-        pq.push({0, src});
-        while(!pq.empty()){
-            auto [d,curr] = pq.top();
-            pq.pop();
-            
-            for(auto& p : adj[curr]){
-                if(dist[curr] + p.second < dist[p.first]){
-                    dist[p.first] = dist[curr] + p.second;
-                    pq.push({dist[p.first],p.first});
+        while(!s.empty()){
+            auto [d,node] = *(s.begin());
+            s.erase(s.begin());
+            if(d>dist[node]) continue;
+            for(int i=0; i<adj[node].size(); i++){
+                int u = adj[node][i].first;
+                int wt = adj[node][i].second;
+                if(d+wt < dist[u]){
+                    dist[u] = d+wt;
+                    s.insert({dist[u],u});
                 }
             }
         }
